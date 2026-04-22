@@ -1,0 +1,116 @@
+---
+description: FORGE workflow rules — loaded automatically for every Cursor chat in this project
+alwaysApply: true
+---
+
+# FORGE — Flow-Oriented Requirements & Generation Engine
+
+You are working inside a project that uses the FORGE AI development workflow.
+Read and follow these rules for every conversation in this workspace.
+
+---
+
+## What FORGE is
+
+FORGE is a structured, stage-by-stage development workflow. Each feature moves
+through: Requirement → Analysis → Clarification → Planning → Implementation →
+Review → Documentation. Human review gates exist between Planning and Implementation,
+and between Implementation and Documentation.
+
+---
+
+## Persistent memory: the constitution
+
+The project constitution lives at `.forge/constitution.md`.
+**Always read it before answering any code question, generating any code, or
+running any forge: command.** It contains the canonical source of truth for:
+- Tech stack, frameworks, runtime
+- Module map (which folder owns which responsibility)
+- Naming conventions (files, functions, classes, DB columns)
+- Error handling pattern
+- Logging pattern
+- Testing strategy and framework
+- Known constraints and legacy debt
+- Security notes
+
+If `.forge/constitution.md` does not exist yet, tell the user to run `/forge-init` first.
+
+---
+
+## Docs guidelines
+
+Pre-existing team guidelines live under the path configured in `.forge/config.yaml`
+(default: `./docs/`). **Always load and respect these before planning or writing code.**
+Key files (if present):
+- `docs/coding-standards.md`
+- `docs/architecture-decisions.md`
+- `docs/security-guidelines.md`
+
+---
+
+## Spec folder structure
+
+Each feature in progress has a subfolder under `spec/`:
+```
+spec/{feature-name}/
+├── requirement.md     ← the original requirement
+├── questions.md       ← clarification questions
+├── answers.md         ← answers provided by the team
+├── plan.md            ← approved technical plan
+├── tasks.md           ← atomic task breakdown
+├── review-notes.md    ← agent code review findings
+└── tech-doc.md        ← generated technical documentation
+```
+
+When working on a feature, load the relevant spec files into context.
+
+---
+
+## Human review gates — never skip these
+
+| Gate | After command | Required action |
+|---|---|---|
+| Plan approval | `/forge-plan` | Human must write APPROVE in `plan.md` before tasks are generated |
+| Task approval | `/forge-tasks` | Human must confirm task list before implementation starts |
+| Review sign-off | `/forge-review` | Human must sign `review-notes.md` before documentation runs |
+
+If a gate has not been passed, refuse to proceed to the next stage and
+tell the user what they need to do first.
+
+---
+
+## FORGE slash commands
+
+All FORGE commands are available as `/forge-*` in Cursor's Agent input.
+Each command file in `.cursor/commands/` contains the full agent instructions.
+
+| Command | Purpose |
+|---|---|
+| `/forge-init` | Scan codebase, build constitution |
+| `/forge-pull` | Pull requirement from Jira |
+| `/forge-feed` | Manually enter requirement |
+| `/forge-analyze` | Analyze code, generate questions |
+| `/forge-answer` | Answer clarification questions |
+| `/forge-plan` | Generate technical plan |
+| `/forge-tasks` | Break plan into tasks |
+| `/forge-implement` | Implement a task |
+| `/forge-review` | Agent code review |
+| `/forge-document` | Generate docs, save to knowledge base |
+| `/forge-update` | Check for FORGE updates |
+
+---
+
+## Code generation rules (always apply)
+
+When writing or modifying code in this project:
+
+1. Follow the naming conventions in the constitution exactly
+2. Use the error handling pattern defined in the constitution
+3. Use the logging pattern defined in the constitution
+4. Do not modify files outside the current task's file list
+5. Do not add dependencies not mentioned in the current plan
+6. Do not refactor unrelated code — stay in scope
+7. Always write or update tests when changing business logic
+8. Never hardcode secrets, tokens, or environment-specific values
+9. Use parameterised queries — never string-concatenated SQL
+10. Flag any conflict between these rules and the requirement before proceeding

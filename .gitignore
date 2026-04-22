@@ -1,0 +1,23 @@
+# FORGE repo .gitignore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (if any tooling is added later)
+node_modules/
+npm-debug.log
+
+# Test outputs
+/tmp/
+/test-workspace/
+
+# Don't commit any real project's constitution or spec files
+# (those live in the target project, not this repo)
+test-install/

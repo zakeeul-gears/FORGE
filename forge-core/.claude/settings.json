@@ -1,0 +1,82 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $CLAUDE_PROJECT_DIR/.claude/hooks/session-start.sh"
+          }
+        ]
+      }
+    ],
+
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $CLAUDE_PROJECT_DIR/.claude/hooks/secret-scanner.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash $CLAUDE_PROJECT_DIR/.claude/hooks/sensitive-file-guard.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $CLAUDE_PROJECT_DIR/.claude/hooks/sensitive-file-guard.sh"
+          }
+        ]
+      }
+    ],
+
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $CLAUDE_PROJECT_DIR/.claude/hooks/audit-logger.sh"
+          }
+        ]
+      }
+    ],
+
+    "SubagentStop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $CLAUDE_PROJECT_DIR/.claude/hooks/forge-pipeline-next.sh"
+          }
+        ]
+      }
+    ]
+  },
+
+  "permissions": {
+    "allow": [
+      "Read($CLAUDE_PROJECT_DIR/.forge/**)",
+      "Read($CLAUDE_PROJECT_DIR/spec/**)",
+      "Read($CLAUDE_PROJECT_DIR/knowledge/**)",
+      "Read($CLAUDE_PROJECT_DIR/docs/**)",
+      "Write($CLAUDE_PROJECT_DIR/spec/**)",
+      "Write($CLAUDE_PROJECT_DIR/knowledge/**)",
+      "Write($CLAUDE_PROJECT_DIR/.forge/constitution.md)",
+      "Write($CLAUDE_PROJECT_DIR/.claude/memory/**)",
+      "Write($CLAUDE_PROJECT_DIR/.claude/audit.log)"
+    ],
+    "deny": [
+      "Write($CLAUDE_PROJECT_DIR/.env)",
+      "Write($CLAUDE_PROJECT_DIR/.env.*)",
+      "Write($CLAUDE_PROJECT_DIR/.claude/settings.json)"
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+# FORGE Configuration
+# Edit this file to match your project setup.
+
+forge:
+  version: "1.0.0"
+
+  # Path to your pre-existing guidelines (read-only, referenced by all stages)
+  docs_path: "./docs"
+
+  # Where spec subfolders are created per feature
+  spec_path: "./spec"
+
+  # Where technical docs are saved after forge:document
+  knowledge_path: "./knowledge"
+
+  # Where the constitution lives
+  constitution_path: "./.forge/constitution.md"
+
+  # Templates folder
+  templates_path: "./.forge/templates"
+
+# Jira integration (used by forge:pull)
+jira:
+  enabled: true
+  # Set JIRA_BASE_URL in your environment, or paste here
+  base_url: "${JIRA_BASE_URL}"
+  # Set JIRA_API_TOKEN in your environment
+  api_token: "${JIRA_API_TOKEN}"
+  # Set JIRA_EMAIL in your environment
+  email: "${JIRA_EMAIL}"
+  # Default project key (can be overridden per command call)
+  default_project: "${JIRA_PROJECT_KEY}"
+
+# Behaviour settings
+settings:
+  # Pause and wait for human approval before forge:tasks can run
+  require_plan_approval: true
+
+  # Pause and wait for human approval before forge:implement can run
+  require_task_approval: true
+
+  # forge:review must pass before forge:document runs
+  require_review_before_document: true
+
+  # Auto-load constitution into context for every forge command
+  auto_load_constitution: true
+
+  # Auto-load matching docs guidelines into context
+  auto_load_docs_guidelines: true
+
+  # Which files under docs_path to always include in context
+  # Supports glob patterns
+  always_include_docs:
+    - "coding-standards.md"
+    - "architecture-decisions.md"
+    - "security-guidelines.md"
+
+  # Max number of clarification questions per section
+  max_questions_per_section: 5
+
+  # If true, forge:implement pauses after each task for human confirmation
+  step_mode: true
